@@ -1,0 +1,45 @@
+{
+  "tables": {
+    "warehouse": {
+      "primary_key": ["region", "warehouse_id"],
+      "rows": [
+        {"region": "north", "warehouse_id": 1},
+        {"region": "south", "warehouse_id": 1}
+      ]
+    },
+    "staff": {
+      "primary_key": ["staff_id"],
+      "foreign_keys": [
+        {"columns": ["manager_id"], "table": "staff"}
+      ],
+      "rows": [
+        {"staff_id": "picker", "manager_id": "lead"},
+        {"staff_id": "lead", "manager_id": "picker"},
+        {"staff_id": "other", "manager_id": null}
+      ]
+    },
+    "shipment": {
+      "primary_key": ["shipment_id"],
+      "foreign_keys": [
+        {"columns": ["region", "warehouse_id"], "table": "warehouse"},
+        {"columns": ["staff_id"], "table": "staff"}
+      ],
+      "rows": [
+        {"shipment_id": "demo-018", "region": "north", "warehouse_id": 1, "staff_id": "picker"},
+        {"shipment_id": "demo-019", "region": null, "warehouse_id": 99, "staff_id": null},
+        {"shipment_id": "demo-900", "region": "south", "warehouse_id": 1, "staff_id": "other"}
+      ]
+    },
+    "shipment_item": {
+      "primary_key": ["shipment_id", "line"],
+      "foreign_keys": [
+        {"columns": ["shipment_id"], "table": "shipment"}
+      ],
+      "rows": [{"shipment_id": "demo-018", "line": 1, "units": 3}]
+    }
+  },
+  "seeds": [
+    {"table": "shipment", "key": ["demo-019"]},
+    {"table": "shipment_item", "key": ["demo-018", 1]}
+  ]
+}
